@@ -1,0 +1,26 @@
+server:
+  port: ${SERVER_PORT:8080}
+  error:
+    include-message: never
+spring:
+  application:
+    name: notification-service
+  datasource:
+    url: ${NOTIFICATION_DB_URL:jdbc:postgresql://localhost:5432/notification}
+    username: ${NOTIFICATION_DB_USER:notification}
+    password: ${NOTIFICATION_DB_PASSWORD:}
+  jackson:
+    deserialization:
+      fail-on-unknown-properties: true
+teampulse:
+  jwt:
+    issuer: ${TEAM_PULSE_JWT_ISSUER:}
+    audience: ${TEAM_PULSE_API_AUDIENCE:teampulse-api}
+    secret: ${TEAM_PULSE_JWT_SECRET:}
+  notification:
+    local-delivery: ${NOTIFICATION_LOCAL_DELIVERY:false}
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health

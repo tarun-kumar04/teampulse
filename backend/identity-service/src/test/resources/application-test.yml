@@ -1,0 +1,7 @@
+teampulse:
+  jwt:
+    issuer: http://teampulse.test/issuer
+    audience: teampulse-api
+    local-secret: test-only-hs256-secret-at-least-32-bytes-long
+  identity:
+    workload-token: test-only-workload-token

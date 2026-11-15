@@ -1,0 +1,42 @@
+spring:
+  application:
+    name: teampulse-identity-service
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5433/teampulse_identity}
+    username: ${SPRING_DATASOURCE_USERNAME:teampulse_identity}
+    password: ${SPRING_DATASOURCE_PASSWORD:}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+  flyway:
+    enabled: true
+  jackson:
+    deserialization:
+      fail-on-unknown-properties: true
+    serialization:
+      write-dates-as-timestamps: false
+  mvc:
+    problemdetails:
+      enabled: true
+
+server:
+  error:
+    include-message: never
+    include-binding-errors: never
+
+teampulse:
+  jwt:
+    issuer: ${TEAM_PULSE_JWT_ISSUER:}
+    audience: ${TEAM_PULSE_API_AUDIENCE:teampulse-api}
+    access-token-lifetime-seconds: ${TEAM_PULSE_ACCESS_TOKEN_LIFETIME_SECONDS:900}
+    secret: ${TEAM_PULSE_JWT_SECRET:}
+  identity:
+    workload-token: ${TEAM_PULSE_IDENTITY_WORKLOAD_TOKEN:}
+    password-bcrypt-strength: ${TEAM_PULSE_PASSWORD_BCRYPT_STRENGTH:10}
+    max-authorization-owners: 100
+  eventbridge:
+    enabled: ${TEAM_PULSE_EVENTBRIDGE_ENABLED:false}
+    region: ${AWS_REGION:}
+    bus-name: ${TEAM_PULSE_EVENTBRIDGE_BUS_NAME:default}
+    poll-interval-ms: ${TEAM_PULSE_EVENTBRIDGE_POLL_INTERVAL_MS:1000}

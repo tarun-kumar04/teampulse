@@ -1,0 +1,28 @@
+server:
+  port: ${SERVER_PORT:8080}
+  error:
+    include-message: never
+spring:
+  application:
+    name: insight-service
+  jackson:
+    default-property-inclusion: non_null
+teampulse:
+  jwt:
+    issuer: ${TEAM_PULSE_JWT_ISSUER:}
+    audience: ${TEAM_PULSE_API_AUDIENCE:teampulse-api}
+    secret: ${TEAM_PULSE_JWT_SECRET:}
+  insight:
+    dynamodb:
+      table-name: ${INSIGHT_DYNAMODB_TABLE:teampulse-insight}
+      region: ${AWS_REGION:us-east-1}
+      endpoint: ${DYNAMODB_ENDPOINT:}
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+  endpoint:
+    health:
+      probes:
+        enabled: true

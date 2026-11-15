@@ -1,0 +1,13 @@
+services:
+  postgres:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: notification
+      POSTGRES_USER: notification
+      POSTGRES_PASSWORD: local-only-notification
+    ports:
+      - "127.0.0.1:5436:5432"
+    volumes:
+      - notification-postgres:/var/lib/postgresql/data
+volumes:
+  notification-postgres:

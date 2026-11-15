@@ -1,0 +1,1 @@
+:host{display:inline-block}label{display:grid;gap:.35rem;min-width:10rem;font-size:.75rem;color:var(--tp-muted,#75817b)}select{min-height:2.45rem;padding:.45rem .65rem;border:1px solid var(--tp-border,#dfe6df);border-radius:8px;background:var(--tp-surface,#fff);color:var(--tp-text,#24322e);font:inherit}

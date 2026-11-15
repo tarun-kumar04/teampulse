@@ -1,0 +1,52 @@
+spring:
+  application:
+    name: teampulse-event-tracking-service
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5434/teampulse_event_tracking}
+    username: ${SPRING_DATASOURCE_USERNAME:teampulse}
+    password: ${SPRING_DATASOURCE_PASSWORD:}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+  flyway:
+    enabled: true
+  jackson:
+    deserialization:
+      fail-on-unknown-properties: true
+    default-property-inclusion: non_null
+    serialization:
+      write-dates-as-timestamps: false
+  mvc:
+    problemdetails:
+      enabled: true
+
+server:
+  error:
+    include-message: never
+    include-binding-errors: never
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+  endpoint:
+    health:
+      show-details: never
+
+logging:
+  structured:
+    format:
+      console: ecs
+
+teampulse:
+  jwt:
+    issuer: ${TEAM_PULSE_JWT_ISSUER:}
+    audience: ${TEAM_PULSE_API_AUDIENCE:teampulse-api}
+    secret: ${TEAM_PULSE_JWT_SECRET:}
+  eventbridge:
+    enabled: ${TEAMPULSE_EVENTBRIDGE_ENABLED:false}
+    bus-name: ${EVENTBRIDGE_BUS_NAME:default}
+    region: ${AWS_REGION:us-east-1}
+    poll-interval-ms: ${EVENTBRIDGE_POLL_INTERVAL_MS:1000}

@@ -1,0 +1,23 @@
+server:
+  port: ${INSIGHT_HTTP_PORT:8085}
+
+teampulse:
+  jwt:
+    issuer: ${TEAM_PULSE_LOCAL_JWT_ISSUER:http://teampulse.local/issuer}
+    audience: ${TEAM_PULSE_API_AUDIENCE:teampulse-api}
+    local-secret: ${TEAM_PULSE_LOCAL_JWT_SECRET}
+  insight:
+    dynamodb:
+      table-name: ${INSIGHT_DYNAMODB_TABLE:teampulse-insight}
+      region: ${TEAM_PULSE_LOCAL_AWS_REGION:us-east-1}
+      endpoint: ${DYNAMODB_ENDPOINT:http://localhost:8000}
+  local:
+    sqs:
+      enabled: ${TEAM_PULSE_LOCAL_SQS_ENABLED:true}
+      endpoint: ${TEAM_PULSE_LOCAL_SQS_ENDPOINT:http://localhost:4566}
+      queue-url: ${TEAM_PULSE_LOCAL_SQS_QUEUE_URL:http://localhost:4566/000000000000/teampulse-insight}
+      region: ${TEAM_PULSE_LOCAL_AWS_REGION:us-east-1}
+      access-key-id: ${TEAM_PULSE_LOCAL_AWS_ACCESS_KEY_ID:test}
+      secret-access-key: ${TEAM_PULSE_LOCAL_AWS_SECRET_ACCESS_KEY:test}
+      poll-interval-ms: ${TEAM_PULSE_LOCAL_SQS_POLL_INTERVAL_MS:1000}
+      wait-time-seconds: ${TEAM_PULSE_LOCAL_SQS_WAIT_TIME_SECONDS:5}

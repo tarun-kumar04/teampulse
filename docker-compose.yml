@@ -1,0 +1,175 @@
+name: teampulse-local
+
+services:
+  identity-postgres:
+    image: postgres:16-alpine
+    container_name: teampulse-identity-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: teampulse_identity
+      POSTGRES_USER: ${IDENTITY_DB_USER:?Set IDENTITY_DB_USER in .env.example}
+      POSTGRES_PASSWORD: ${IDENTITY_DB_PASSWORD:?Set IDENTITY_DB_PASSWORD in .env.example}
+    ports:
+      - "127.0.0.1:${IDENTITY_DB_HOST_PORT:?Set IDENTITY_DB_HOST_PORT in .env.example}:5432"
+    volumes:
+      - identity-postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", 'pg_isready -U "$$POSTGRES_USER" -d "$$POSTGRES_DB"']
+      interval: 5s
+      timeout: 3s
+      retries: 10
+      start_period: 5s
+    networks:
+      - teampulse-local
+
+  habit-postgres:
+    image: postgres:16-alpine
+    container_name: teampulse-habit-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: teampulse_habit
+      POSTGRES_USER: ${HABIT_DB_USER:?Set HABIT_DB_USER in .env.example}
+      POSTGRES_PASSWORD: ${HABIT_DB_PASSWORD:?Set HABIT_DB_PASSWORD in .env.example}
+    ports:
+      - "127.0.0.1:${HABIT_DB_HOST_PORT:?Set HABIT_DB_HOST_PORT in .env.example}:5432"
+    volumes:
+      - habit-postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", 'pg_isready -U "$$POSTGRES_USER" -d "$$POSTGRES_DB"']
+      interval: 5s
+      timeout: 3s
+      retries: 10
+      start_period: 5s
+    networks:
+      - teampulse-local
+
+  challenge-postgres:
+    image: postgres:16-alpine
+    container_name: teampulse-challenge-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: teampulse_challenge
+      POSTGRES_USER: ${CHALLENGE_DB_USER:?Set CHALLENGE_DB_USER in .env.example}
+      POSTGRES_PASSWORD: ${CHALLENGE_DB_PASSWORD:?Set CHALLENGE_DB_PASSWORD in .env.example}
+    ports:
+      - "127.0.0.1:${CHALLENGE_DB_HOST_PORT:?Set CHALLENGE_DB_HOST_PORT in .env.example}:5432"
+    volumes:
+      - challenge-postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", 'pg_isready -U "$$POSTGRES_USER" -d "$$POSTGRES_DB"']
+      interval: 5s
+      timeout: 3s
+      retries: 10
+      start_period: 5s
+    networks:
+      - teampulse-local
+
+  event-tracking-postgres:
+    image: postgres:16-alpine
+    container_name: teampulse-event-tracking-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: teampulse_event_tracking
+      POSTGRES_USER: ${EVENT_TRACKING_DB_USER:?Set EVENT_TRACKING_DB_USER in .env.example}
+      POSTGRES_PASSWORD: ${EVENT_TRACKING_DB_PASSWORD:?Set EVENT_TRACKING_DB_PASSWORD in .env.example}
+    ports:
+      - "127.0.0.1:${EVENT_TRACKING_DB_HOST_PORT:?Set EVENT_TRACKING_DB_HOST_PORT in .env.example}:5432"
+    volumes:
+      - event-tracking-postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", 'pg_isready -U "$$POSTGRES_USER" -d "$$POSTGRES_DB"']
+      interval: 5s
+      timeout: 3s
+      retries: 10
+      start_period: 5s
+    networks:
+      - teampulse-local
+
+  notification-postgres:
+    image: postgres:16
+    container_name: teampulse-notification-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: notification
+      POSTGRES_USER: ${NOTIFICATION_DB_USER:?Set NOTIFICATION_DB_USER in .env.example}
+      POSTGRES_PASSWORD: ${NOTIFICATION_DB_PASSWORD:?Set NOTIFICATION_DB_PASSWORD in .env.example}
+    ports:
+      - "127.0.0.1:${NOTIFICATION_DB_HOST_PORT:?Set NOTIFICATION_DB_HOST_PORT in .env.example}:5432"
+    volumes:
+      - notification-postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", 'pg_isready -U "$$POSTGRES_USER" -d "$$POSTGRES_DB"']
+      interval: 5s
+      timeout: 3s
+      retries: 10
+      start_period: 5s
+    networks:
+      - teampulse-local
+
+  insight-dynamodb-local:
+    image: amazon/dynamodb-local:2.5.2
+    container_name: teampulse-insight-dynamodb-local
+    restart: unless-stopped
+    command: -jar DynamoDBLocal.jar -sharedDb -dbPath /home/dynamodblocal/data
+    working_dir: /home/dynamodblocal
+    ports:
+      - "127.0.0.1:${DYNAMODB_LOCAL_HOST_PORT:?Set DYNAMODB_LOCAL_HOST_PORT in .env.example}:8000"
+    volumes:
+      - insight-dynamodb-data:/home/dynamodblocal/data
+    healthcheck:
+      test:
+        ["CMD-SHELL", "curl -sS --max-time 2 http://localhost:8000/ >/dev/null"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
+    networks:
+      - teampulse-local
+
+  localstack:
+    image: localstack/localstack:3.8.1
+    container_name: teampulse-localstack
+    restart: unless-stopped
+    environment:
+      SERVICES: events,sqs
+      AWS_DEFAULT_REGION: ${AWS_DEFAULT_REGION:-us-east-1}
+      AWS_ACCESS_KEY_ID: test
+      AWS_SECRET_ACCESS_KEY: test
+      EDGE_PORT: 4566
+    ports:
+      - "127.0.0.1:${LOCALSTACK_HOST_PORT:?Set LOCALSTACK_HOST_PORT in .env.example}:4566"
+    volumes:
+      - ./scripts/localstack:/etc/localstack/init/ready.d:ro
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - >-
+          curl -fsS http://localhost:4566/_localstack/health |
+          grep -Eq '\"events\": \"(available|running)\"' &&
+          curl -fsS http://localhost:4566/_localstack/health |
+          grep -Eq '\"sqs\": \"(available|running)\"'
+      interval: 10s
+      timeout: 5s
+      retries: 15
+      start_period: 20s
+    networks:
+      - teampulse-local
+
+volumes:
+  identity-postgres-data:
+    name: teampulse-identity-postgres-data
+  habit-postgres-data:
+    name: teampulse-habit-postgres-data
+  challenge-postgres-data:
+    name: teampulse-challenge-postgres-data
+  event-tracking-postgres-data:
+    name: teampulse-event-tracking-postgres-data
+  notification-postgres-data:
+    name: teampulse-notification-postgres-data
+  insight-dynamodb-data:
+    name: teampulse-insight-dynamodb-data
+
+networks:
+  teampulse-local:
+    name: teampulse-local-network
+    driver: bridge

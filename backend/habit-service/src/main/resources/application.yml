@@ -1,0 +1,41 @@
+spring:
+  application:
+    name: teampulse-habit-service
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/teampulse_habit}
+    username: ${SPRING_DATASOURCE_USERNAME:teampulse}
+    password: ${SPRING_DATASOURCE_PASSWORD:}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+  flyway:
+    enabled: true
+  jackson:
+    deserialization:
+      fail-on-unknown-properties: true
+    serialization:
+      write-dates-as-timestamps: false
+  mvc:
+    problemdetails:
+      enabled: true
+
+server:
+  error:
+    include-message: never
+    include-binding-errors: never
+
+teampulse:
+  jwt:
+    audience: ${TEAM_PULSE_API_AUDIENCE:teampulse-api}
+    secret: ${TEAM_PULSE_JWT_SECRET:}
+    issuer: ${TEAM_PULSE_JWT_ISSUER:}
+    local-secret: ${TEAM_PULSE_LOCAL_JWT_SECRET:}
+  identity:
+    base-url: ${TEAM_PULSE_IDENTITY_BASE_URL:}
+  eventbridge:
+    enabled: ${TEAMPULSE_EVENTBRIDGE_ENABLED:false}
+    bus-name: ${TEAMPULSE_EVENTBRIDGE_BUS_NAME:default}
+    region: ${TEAMPULSE_EVENTBRIDGE_REGION:${AWS_REGION:us-east-1}}
+    publish-delay: ${TEAMPULSE_EVENTBRIDGE_PUBLISH_DELAY:1000}
+    batch-size: ${TEAMPULSE_EVENTBRIDGE_BATCH_SIZE:10}
