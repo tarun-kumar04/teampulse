@@ -1,0 +1,16 @@
+teampulse:
+  jwt:
+    issuer: ${TEAM_PULSE_LOCAL_JWT_ISSUER:http://teampulse.local/issuer}
+    audience: ${TEAM_PULSE_API_AUDIENCE:teampulse-api}
+    local-secret: ${TEAM_PULSE_LOCAL_JWT_SECRET}
+  notification:
+    local-delivery: ${NOTIFICATION_LOCAL_DELIVERY:false}
+
+server:
+  port: ${NOTIFICATION_HTTP_PORT:8086}
+
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:${NOTIFICATION_DB_HOST_PORT:5436}/notification
+    username: ${NOTIFICATION_DB_USER:notification}
+    password: ${NOTIFICATION_DB_PASSWORD:local-only-notification}

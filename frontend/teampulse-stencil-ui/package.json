@@ -1,0 +1,74 @@
+{
+  "name": "teampulse-ui",
+  "version": "1.0.0",
+  "description": "Framework-independent TeamPulse UI Web Components built with Stencil.",
+  "license": "MIT",
+  "main": "dist/index.cjs.js",
+  "module": "dist/index.js",
+  "types": "dist/types/components.d.ts",
+  "collection": "dist/collection/collection-manifest.json",
+  "collection:main": "dist/collection/index.js",
+  "unpkg": "dist/teampulse-ui/teampulse-ui.esm.js",
+  "files": [
+    "dist/",
+    "loader/",
+    "README.md"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/types/components.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs.js"
+    },
+    "./loader": {
+      "types": "./loader/index.d.ts",
+      "import": "./loader/index.js",
+      "require": "./loader/index.cjs.js"
+    },
+    "./tp-metric-card": {
+      "types": "./dist/components/tp-metric-card.d.ts",
+      "import": "./dist/components/tp-metric-card.js"
+    },
+    "./tp-progress-ring": {
+      "types": "./dist/components/tp-progress-ring.d.ts",
+      "import": "./dist/components/tp-progress-ring.js"
+    },
+    "./tp-progress-card": {
+      "types": "./dist/components/tp-progress-card.d.ts",
+      "import": "./dist/components/tp-progress-card.js"
+    },
+    "./tp-leaderboard": {
+      "types": "./dist/components/tp-leaderboard.d.ts",
+      "import": "./dist/components/tp-leaderboard.js"
+    },
+    "./tp-trend-chart": {
+      "types": "./dist/components/tp-trend-chart.d.ts",
+      "import": "./dist/components/tp-trend-chart.js"
+    },
+    "./tp-activity-type-filter": {
+      "types": "./dist/components/tp-activity-type-filter.d.ts",
+      "import": "./dist/components/tp-activity-type-filter.js"
+    },
+    "./tp-challenge-status-filter": {
+      "types": "./dist/components/tp-challenge-status-filter.d.ts",
+      "import": "./dist/components/tp-challenge-status-filter.js"
+    },
+    "./tp-date-range-filter": {
+      "types": "./dist/components/tp-date-range-filter.d.ts",
+      "import": "./dist/components/tp-date-range-filter.js"
+    }
+  },
+  "scripts": {
+    "build": "stencil build",
+    "test": "stencil test --spec",
+    "generate": "stencil generate",
+    "prepublishOnly": "npm run build"
+  },
+  "devDependencies": {
+    "@stencil/core": "^4.30.0",
+    "@types/jest": "^29.5.14",
+    "jest": "^29.7.0",
+    "jest-cli": "^29.7.0",
+    "typescript": "^5.7.3"
+  }
+}

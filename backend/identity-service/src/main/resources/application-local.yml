@@ -1,0 +1,23 @@
+server:
+  port: ${IDENTITY_HTTP_PORT:8081}
+
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:${IDENTITY_DB_HOST_PORT:5435}/teampulse_identity
+    username: ${IDENTITY_DB_USER:teampulse_identity}
+    password: ${IDENTITY_DB_PASSWORD:local-only-identity}
+
+teampulse:
+  jwt:
+    issuer: ${TEAM_PULSE_LOCAL_JWT_ISSUER:http://teampulse.local/issuer}
+    audience: ${TEAM_PULSE_API_AUDIENCE:teampulse-api}
+    local-secret: ${TEAM_PULSE_LOCAL_JWT_SECRET}
+    access-token-lifetime-seconds: ${TEAM_PULSE_ACCESS_TOKEN_LIFETIME_SECONDS:900}
+  identity:
+    workload-token: ${TEAM_PULSE_IDENTITY_WORKLOAD_TOKEN:local-test-workload-token-change-me}
+  eventbridge:
+    enabled: ${TEAM_PULSE_EVENTBRIDGE_ENABLED:true}
+    region: ${TEAM_PULSE_LOCAL_AWS_REGION:us-east-1}
+    endpoint: ${TEAM_PULSE_LOCAL_EVENTBRIDGE_ENDPOINT:http://localhost:4566}
+    access-key-id: ${TEAM_PULSE_LOCAL_AWS_ACCESS_KEY_ID:test}
+    secret-access-key: ${TEAM_PULSE_LOCAL_AWS_SECRET_ACCESS_KEY:test}

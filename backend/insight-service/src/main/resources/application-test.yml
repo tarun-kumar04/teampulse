@@ -1,0 +1,5 @@
+teampulse:
+  jwt:
+    issuer: http://teampulse.test/issuer
+    audience: teampulse-api
+    local-secret: test-only-secret-that-is-at-least-32-bytes

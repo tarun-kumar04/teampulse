@@ -1,0 +1,39 @@
+spring:
+  application:
+    name: teampulse-challenge-service
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/teampulse_challenge}
+    username: ${SPRING_DATASOURCE_USERNAME:teampulse}
+    password: ${SPRING_DATASOURCE_PASSWORD:}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+  flyway:
+    enabled: true
+  jackson:
+    deserialization:
+      fail-on-unknown-properties: true
+    default-property-inclusion: non_null
+    serialization:
+      write-dates-as-timestamps: false
+  mvc:
+    problemdetails:
+      enabled: true
+
+server:
+  error:
+    include-message: never
+    include-binding-errors: never
+
+teampulse:
+  jwt:
+    audience: ${TEAM_PULSE_API_AUDIENCE:teampulse-api}
+    secret: ${TEAM_PULSE_JWT_SECRET:}
+    issuer: ${TEAM_PULSE_JWT_ISSUER:}
+    local-secret: ${TEAM_PULSE_LOCAL_JWT_SECRET:}
+  eventbridge:
+    enabled: ${TEAMPULSE_EVENTBRIDGE_ENABLED:false}
+    region: ${AWS_REGION:us-east-1}
+    bus-name: ${TEAMPULSE_EVENTBRIDGE_BUS_NAME:default}
+    poll-interval-ms: ${TEAMPULSE_EVENTBRIDGE_POLL_INTERVAL_MS:1000}

@@ -1,0 +1,5 @@
+teampulse:
+  jwt:
+    issuer: http://teampulse.local/issuer
+    audience: teampulse-api
+    local-secret: ${TEAM_PULSE_LOCAL_JWT_SECRET:test-only-hs256-secret-at-least-32-bytes-long}

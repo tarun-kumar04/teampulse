@@ -1,0 +1,10 @@
+/* Optional global defaults. Components are isolated with Shadow DOM. */
+:root {
+  --tp-accent: #367258;
+  --tp-text: #24322e;
+  --tp-muted: #75817b;
+  --tp-surface: #ffffff;
+  --tp-border: #e5ebe5;
+  --tp-soft: #edf4ee;
+  --tp-ring-track: #e9eee9;
+}
