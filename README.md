@@ -29,7 +29,7 @@ TeamPulse is a monorepo for a corporate wellness and team-engagement platform. I
 | `backend/insight-service`        | Personal and team-level projections in DynamoDB                                                       |            8085 |
 | `backend/notification-service`   | Private notification preferences/history and an opt-in local simulator                                |            8086 |
 | `frontend/teampulse-web`         | Static employee, Manager, and Admin UI                                                                | Vite dev server |
-| `frontend/teampulse-stencil-ui`  | Framework-independent Web Components                                                                  |         library |
+| `frontend/teampulse-stencil-ui`  | Framework-independent Web Components ([npm: `teampulse-ui`](https://www.npmjs.com/package/teampulse-ui)) | library |
 
 Each service owns its data and exposes its own API. Services do not write another service's database.
 
@@ -59,6 +59,20 @@ flowchart LR
 ```
 
 The diagram distinguishes implemented service/API and outbox code from unverified AWS event routing. See the [architecture overview](docs/architecture.md) and [network architecture notes](docs/network-architecture.md) for deployment status and limitations.
+
+## Published npm UI component library
+
+The reusable Stencil-based Web Component library is also published on npm as [`teampulse-ui`](https://www.npmjs.com/package/teampulse-ui).
+
+Install it in a project with:
+
+```sh
+npm install teampulse-ui
+```
+
+Package page: <https://www.npmjs.com/package/teampulse-ui>
+
+The package is maintained in this repository under `frontend/teampulse-stencil-ui`.
 
 ## Technology stack
 
