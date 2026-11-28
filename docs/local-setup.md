@@ -144,7 +144,11 @@ With each service running, its local Swagger UI is available at:
 
 Each service also serves `/v3/api-docs` and `/v3/api-docs.yaml`. Swagger UI can describe and send an existing Bearer token; it does not issue tokens or bypass authorization.
 
-Identity Flyway migrations seed synthetic employee/team identity records but do not set passwords. To create local demo credentials, use the explicit opt-in bootstrap from `backend/identity-service`:
+### Load the local demo accounts into Identity PostgreSQL
+
+Identity Flyway migrations seed the synthetic employee/team records, but they do not create login passwords. Use the Identity Service's explicit, opt-in credential bootstrap to generate BCrypt password hashes and persist the demo login credentials in the PostgreSQL database configured by the local profile.
+
+Run this from the repository root:
 
 ```sh
 cd backend/identity-service
@@ -157,7 +161,11 @@ SPRING_PROFILES_ACTIVE=local mvn \
   spring-boot:run
 ```
 
-Generated credentials are written to the ignored `secure-output/` directory with restricted permissions. Read them locally and keep them private; the bootstrap refuses to overwrite an existing final credential file. Then sign in through the web app at `http://localhost:5173/login`. From the UI, create a private habit, optionally share allowed fields with a team, join a challenge, and log an activity. Some cross-service/event-fed views may remain incomplete because local routing and consumer paths are not a full cloud deployment.
+The bootstrap uses the local Identity datasource settings from `.env` (normally the `teampulse_identity` database on `localhost:5435`). It is a one-time, explicit operation; no manual SQL or plaintext-password `psql` insert is required.
+
+On success, the bootstrap also writes the generated username/password pairs to `backend/identity-service/secure-output/teampulse-demo-credentials.txt`. This directory is ignored by Git and the output file is created with restricted permissions. Open it locally to retrieve the demo logins; never paste its contents into source control, documentation, logs, screenshots, chat, or a recording. The bootstrap refuses to overwrite an existing final credential file. If the file already exists, use the credentials already generated rather than deleting it or rerunning the bootstrap.
+
+Then sign in through the web app at `http://localhost:5173/login`. From the UI, create a private habit, optionally share allowed fields with a team, join a challenge, and log an activity. Some cross-service/event-fed views may remain incomplete because local routing and consumer paths are not a full cloud deployment.
 
 ## 8. Shutdown and cleanup
 
