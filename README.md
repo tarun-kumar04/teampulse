@@ -60,6 +60,9 @@ flowchart LR
 
 The diagram distinguishes implemented service/API and outbox code from unverified AWS event routing. See the [architecture overview](docs/architecture.md) and [network architecture notes](docs/network-architecture.md) for deployment status and limitations.
 
+## Published Github code
+https://github.com/tarun-kumar04/teampulse
+
 ## Published npm UI component library
 
 The reusable Stencil-based Web Component library is also published on npm as [`teampulse-ui`](https://www.npmjs.com/package/teampulse-ui).
